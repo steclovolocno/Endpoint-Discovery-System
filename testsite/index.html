@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Endpoint Collector — Test Site</title>
+    <link rel="stylesheet" href="/static/main.css">
+    <script src="/static/main.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "url": "/api/jsonld-feed",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "/api/jsonld-search?q={query}"
+        }
+    }
+    </script>
+</head>
+<body>
+    <h1>Endpoint Collector — Test Site (100 tests)</h1>
+
+    <h2>HTML tests</h2>
+    <ul>
+        <li><a href="/pages/about.html">H001 — basic anchor link</a></li>
+        <li><a href="https://external.example.test/page">H002 — external absolute</a></li>
+        <li><a href="../testsite/pages/about.html">H012 — parent-relative path</a></li>
+        <li><a href="javascript:void(0)">H008 — javascript: scheme (negative)</a></li>
+        <li><a href="mailto:contact@example.test">H009 — mailto: scheme (negative)</a></li>
+    </ul>
+
+    <iframe src="/pages/embed/widget.html" title="H003 iframe" width="100" height="100"></iframe>
+
+    <img src="/static/logo.png" alt="H004 image">
+
+    <video src="/static/sample.mp4" controls width="100"></video>
+
+    <p><a href="/pages/forms/login.html">login form</a> · <a href="/pages/forms/search.html">search form</a></p>
+    <p><a href="/meta-refresh.html">meta refresh page</a></p>
+
+    <p><a href="/pages/dom-tests.html">JS endpoint test page</a></p>
+
+    <h2>Redirect tests</h2>
+    <ul>
+        <li><a href="/redirects/r1">D001 — 301 redirect</a></li>
+        <li><a href="/redirects/r2">D002 — 302 redirect</a></li>
+        <li><a href="/redirects/chain">D003 — chain 302→301</a></li>
+        <li><a href="/redirects/r-rel">D004 — relative redirect</a></li>
+        <li><a href="/redirects/r-cross">D005 — cross-domain redirect</a></li>
+    </ul>
+
+    <h2>Dynamic tests</h2>
+    <ul>
+        <li><a href="/dynamic/dom-injection.html">DYN001 — DOM-injected fetch</a></li>
+        <li><a href="/dynamic/timer.html">DYN002 — setTimeout fetch</a></li>
+        <li><a href="/dynamic/runtime-iframe.html">DYN003 — runtime iframe</a></li>
+    </ul>
+
+    <p>
+        <a href="/api/config.json">api/config.json</a>
+        <a href="/api/notes.txt">api/notes.txt</a>
+        <a href="/api/items.csv">api/items.csv</a>
+        <a href="/api/catalog.xml">api/catalog.xml</a>
+        <a href="/static/main.js.map">main.js.map</a>
+    </p>
+</body>
+</html>

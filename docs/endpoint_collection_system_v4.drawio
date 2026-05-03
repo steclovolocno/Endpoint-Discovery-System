@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile compressed="false" host="app.diagrams.net" modified="2026-05-02T00:00:00.000Z" agent="endpoint-collector-docs" version="22.1.0">
+  <diagram id="endpoint-system-v4" name="Общий алгоритм">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18;fontStyle=1" value="Система сбора конечных точек: общий процесс и модули" vertex="1">
+          <mxGeometry x="280" y="20" width="560" height="36" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="Вход&#xa;конфигурация сканирования,&#xa;стартовые URL" vertex="1">
+          <mxGeometry x="80" y="80" width="200" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_orch" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1" value="Оркестратор&#xa;очередь, глубина, лимиты URL,&#xa;параллельная обработка" vertex="1">
+          <mxGeometry x="320" y="80" width="240" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_queue" parent="1" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=13;" value="Очередь&#xa;ресурсов" vertex="1">
+          <mxGeometry x="600" y="78" width="140" height="76" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_http" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="HTTP-клиент&#xa;загрузка, статус, заголовки, тело&#xa;редиректы → извлечение endpoint из цепочки Location" vertex="1">
+          <mxGeometry x="780" y="72" width="280" height="88" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_dispatch" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=8;" value="Диспетчер по типу ресурса&#xa;(Content-Type и путь URL)&#xa;&#xa;• HTML → ссылки, формы, script src, iframe&#xa;• robots.txt / sitemap.xml&#xa;• JavaScript → сначала AST (Node.js), затем regex по коду&#xa;• прочие текстовые типы → regex-извлечение URL" vertex="1">
+          <mxGeometry x="320" y="200" width="360" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_storage" parent="1" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fontSize=13;fontStyle=1;" value="Хранилище&#xa;накопление endpoint&#xa;на всём проходе" vertex="1">
+          <mxGeometry x="740" y="210" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_note_queue" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontColor=#666666;fontStyle=2" value="Новые URL из парсеров, robots, sitemap,&#xa;regex и из AST (относительные → в очередь)" vertex="1">
+          <mxGeometry x="600" y="360" width="320" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_post" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;dashed=1;dashPattern=8 8;" value="Этап оркестратора после основного цикла очереди&#xa;(опционально: фаззинг и динамика)" vertex="1">
+          <mxGeometry x="80" y="420" width="320" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_fuzz" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="Фаззинг скрытых путей&#xa;(словарь + HTTP-пробы)" vertex="1">
+          <mxGeometry x="80" y="500" width="220" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_dyn" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="Динамический анализ&#xa;headless-браузер, стартовые URL" vertex="1">
+          <mxGeometry x="420" y="500" width="260" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_fin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;" value="Финализация endpoint&#xa;нормализация → фильтрация →&#xa;дедупликация и шаблоны путей" vertex="1">
+          <mxGeometry x="640" y="420" width="280" height="88" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_report" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fontSize=13;fontStyle=1;" value="Модуль отчёта&#xa;структурированный JSON" vertex="1">
+          <mxGeometry x="680" y="540" width="200" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- edges -->
+        <mxCell id="e1" edge="1" parent="1" source="n_start" target="n_orch" style="endArrow=block;html=1;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="n_orch" target="n_queue" style="endArrow=block;html=1;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="n_queue" target="n_http" style="endArrow=block;html=1;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="n_http" target="n_dispatch" style="endArrow=block;html=1;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="n_dispatch" target="n_storage" style="endArrow=block;html=1;strokeWidth=2;" value="endpoint">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="n_dispatch" target="n_queue" style="endArrow=block;html=1;strokeWidth=2;dashed=1;dashPattern=8 8;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" value="новые URL">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="380" />
+              <mxPoint x="560" y="380" />
+              <mxPoint x="560" y="154" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="n_post" target="n_fuzz" style="endArrow=block;html=1;strokeWidth=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="n_post" target="n_dyn" style="endArrow=block;html=1;strokeWidth=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="n_fuzz" target="n_storage" style="endArrow=open;html=1;strokeWidth=1;dashed=1;endFill=0;entryX=0;entryY=1;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" value="endpoint">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="580" />
+              <mxPoint x="680" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="n_dyn" target="n_storage" style="endArrow=open;html=1;strokeWidth=1;dashed=1;endFill=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" value="endpoint">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="580" />
+              <mxPoint x="790" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="n_storage" target="n_fin" style="endArrow=block;html=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="n_fin" target="n_report" style="endArrow=block;html=1;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontColor=#666666;" value="Сплошные стрелки — основной поток данных. Пунктир — возврат URL в очередь или опциональные этапы.&#xa;Нормализация и дедупликация выполняются один раз после накопления, не в каждом парсере." vertex="1">
+          <mxGeometry x="80" y="640" width="820" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

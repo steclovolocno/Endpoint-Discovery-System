@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "endpoint-collector"
+version = "0.1.0"
+description = "Сбор конечных точек сайта на основе статического анализа JavaScript-кода и парсинга веб-ресурсов"
+requires-python = ">=3.10"
+authors = [{ name = "Diplom" }]
+readme = "README.md"
+dependencies = [
+    "httpx[http2]>=0.27.0",
+    "beautifulsoup4>=4.12.3",
+    "lxml>=5.2.1",
+    "pydantic>=2.7.0",
+    "typer>=0.12.3",
+    "rich>=13.7.1",
+    "tldextract>=5.1.2",
+]
+
+[project.optional-dependencies]
+dynamic = ["playwright>=1.44.0"]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.7",
+    "pytest-cov>=5.0.0",
+]
+
+[project.scripts]
+endpoint-collector = "endpoint_collector.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["endpoint_collector*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

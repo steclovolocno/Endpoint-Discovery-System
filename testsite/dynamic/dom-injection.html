@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>DYN001 dom injection</title></head>
+<body>
+<h1>DYN001 — runtime DOM injection</h1>
+<script>
+    const link = document.createElement('a');
+    link.href = '/api/dyn001/dom-injected';
+    link.textContent = 'dynamic link';
+    document.body.appendChild(link);
+    fetch('/api/dyn001/fetch-after-load');
+</script>
+</body></html>

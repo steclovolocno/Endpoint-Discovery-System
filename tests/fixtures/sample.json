@@ -1,0 +1,10 @@
+{
+    "links": [
+        "https://example.com/api/orders",
+        "/api/items?id=1"
+    ],
+    "next": "https://example.com/api/v1/next?page=2",
+    "details": {
+        "endpoint": "/api/details/info"
+    }
+}

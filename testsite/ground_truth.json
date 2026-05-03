@@ -1,0 +1,138 @@
+{
+    "meta": {
+        "version": "1.0",
+        "total_tests": 100,
+        "total_expected_endpoints": 102,
+        "base_url": "http://127.0.0.1:8765",
+        "note_endpoint_count": "100 уникальных тестовых сценариев. ConditionalExpression-сценарии (J037, J039) добавляют по 2 endpoint каждый, итого 102 ожидаемых endpoint.",
+        "notes": [
+            "Каждый тест — это (test_id, expected path, expected method).",
+            "Сравнение по нормализованному паттерну path: числа -> :id, ${...} -> :id.",
+            "Поле required=true означает, что тест должен быть найден сканером.",
+            "negative=true означает, что endpoint НЕ должен попасть в отчёт (контроль ложно-позитивных)."
+        ]
+    },
+    "tests": [
+        {"id": "H001", "module": "html", "method": "GET",  "path": "/pages/about.html", "kind": "link"},
+        {"id": "H002", "module": "html", "method": "GET",  "path": "/page", "host": "external.example.test", "kind": "link"},
+        {"id": "H003", "module": "html", "method": "GET",  "path": "/pages/embed/widget.html", "kind": "iframe"},
+        {"id": "H004", "module": "html", "method": "GET",  "path": "/static/logo.png", "kind": "static_resource", "excluded_by_default": true},
+        {"id": "H005", "module": "html", "method": "GET",  "path": "/static/main.css", "kind": "static_resource", "excluded_by_default": true},
+        {"id": "H006", "module": "html", "method": "POST", "path": "/auth/login", "kind": "form", "body_params": ["username", "password", "csrf_token"]},
+        {"id": "H007", "module": "html", "method": "GET",  "path": "/search", "kind": "form", "query_params": ["q", "scope"]},
+        {"id": "H008", "module": "html", "negative": true, "raw": "javascript:void(0)"},
+        {"id": "H009", "module": "html", "negative": true, "raw": "mailto:contact@example.test"},
+        {"id": "H010", "module": "html", "method": "GET",  "path": "/static/sample.mp4", "kind": "static_resource", "excluded_by_default": true},
+        {"id": "H011", "module": "html", "method": "GET",  "path": "/pages/meta-refresh-target.html", "kind": "meta_refresh"},
+        {"id": "H012", "module": "html", "method": "GET",  "path": "/testsite/pages/about.html", "kind": "link"},
+
+        {"id": "R001", "module": "robots", "method": "GET", "path": "/api/v1/health"},
+        {"id": "R002", "module": "robots", "method": "GET", "path": "/admin/"},
+        {"id": "R003", "module": "robots", "method": "GET", "path": "/sitemap.xml", "kind": "sitemap_ref"},
+        {"id": "R004", "module": "robots", "method": "GET", "path": "/sitemap-old.xml", "kind": "sitemap_ref"},
+        {"id": "R005", "module": "robots", "method": "GET", "path": "/public/data", "query_params": ["token"]},
+
+        {"id": "S001", "module": "sitemap", "method": "GET", "path": "/sitemap-page-1"},
+        {"id": "S002", "module": "sitemap", "method": "GET", "path": "/sitemap-page-2", "query_params": ["ref"]},
+        {"id": "S003", "module": "sitemap", "method": "GET", "path": "/sitemap-content.xml", "kind": "sitemap_ref"},
+        {"id": "S004", "module": "sitemap", "method": "GET", "path": "/sitemap-news.xml", "kind": "sitemap_ref"},
+        {"id": "S005", "module": "sitemap", "method": "GET", "path": "/news/article-1"},
+        {"id": "S006", "module": "sitemap", "method": "GET", "path": "/old/legacy-page"},
+
+        {"id": "X001", "module": "regex", "method": "GET", "path": "/api/orders"},
+        {"id": "X002", "module": "regex", "method": "GET", "path": "/v1/data", "host": "api.example.test"},
+        {"id": "X003", "module": "regex", "method": "GET", "path": "/api/v2/next", "query_params": ["page"]},
+        {"id": "X004", "module": "regex", "method": "GET", "path": "/api/health"},
+        {"id": "X005", "module": "regex", "method": "GET", "path": "/api/csv-item-1"},
+        {"id": "X006", "module": "regex", "method": "GET", "path": "/api/xml-data"},
+        {"id": "X007", "module": "regex", "method": "GET", "path": "/v3/notes-list", "host": "api.example.test", "query_params": ["id"]},
+        {"id": "X008", "module": "regex", "method": "GET", "path": "/static/source-map-test.js"},
+        {"id": "X009", "module": "regex", "method": "GET", "path": "/api/jsonld-feed"},
+
+        {"id": "J001", "module": "js", "method": "GET",    "path": "/api/j001/simple", "request_type": "fetch"},
+        {"id": "J002", "module": "js", "method": "POST",   "path": "/api/j002/with-method", "request_type": "fetch"},
+        {"id": "J003", "module": "js", "method": "GET",    "path": "/api/j003/with-query", "query_params": ["id", "name"], "request_type": "fetch"},
+        {"id": "J004", "module": "js", "method": "GET",    "path": "/api/j004/window-fetch", "request_type": "fetch"},
+        {"id": "J005", "module": "js", "method": "GET",    "path": "/api/j005/self-fetch", "request_type": "fetch"},
+
+        {"id": "J006", "module": "js", "method": "GET",    "path": "/api/j006/xhr-get", "request_type": "xhr"},
+        {"id": "J007", "module": "js", "method": "POST",   "path": "/api/j007/xhr-post", "request_type": "xhr"},
+        {"id": "J008", "module": "js", "method": "PUT",    "path": "/api/j008/xhr-put", "request_type": "xhr"},
+        {"id": "J009", "module": "js", "method": "HEAD",   "path": "/api/j009/xhr-head", "request_type": "xhr"},
+
+        {"id": "J010", "module": "js", "method": "GET",    "path": "/api/j010/axios-get", "request_type": "axios"},
+        {"id": "J011", "module": "js", "method": "POST",   "path": "/api/j011/axios-post", "request_type": "axios", "headers": ["X-Token"], "body_params": ["name"]},
+        {"id": "J012", "module": "js", "method": "PUT",    "path": "/api/j012/axios-obj", "request_type": "axios", "query_params": ["v"], "body_params": ["id"]},
+        {"id": "J013", "module": "js", "method": "PUT",    "path": "/api/j013/axios-put", "request_type": "axios"},
+        {"id": "J014", "module": "js", "method": "DELETE", "path": "/api/j014/axios-delete/42", "request_type": "axios"},
+        {"id": "J015", "module": "js", "method": "PATCH",  "path": "/api/j015/axios-patch", "request_type": "axios"},
+
+        {"id": "J016", "module": "js", "method": "GET",    "path": "/api/internal/v1/users", "request_type": "axios_instance", "headers": ["Authorization", "X-Client"]},
+        {"id": "J017", "module": "js", "method": "POST",   "path": "/api/internal/v1/orders", "request_type": "axios_instance", "headers": ["X-Trace"]},
+        {"id": "J018", "module": "js", "method": "GET",    "path": "/v1/things", "host": "api.external.example.test", "query_params": ["page"], "request_type": "axios_instance"},
+        {"id": "J019", "module": "js", "method": "DELETE", "path": "/api/internal/v1/legacy", "request_type": "axios_instance"},
+
+        {"id": "J020", "module": "js", "method": "GET",    "path": "/v1/users", "host": "ky.example.test", "request_type": "ky"},
+        {"id": "J021", "module": "js", "method": "POST",   "path": "/v1/items", "host": "ky.example.test", "request_type": "ky", "body_params": ["name"], "query_params": ["id", "tag"]},
+        {"id": "J022", "module": "js", "method": "PUT",    "path": "/svc/records/1", "request_type": "got", "body_params": ["x"]},
+
+        {"id": "J023", "module": "js", "method": "POST",   "path": "/api/j024/ajax", "request_type": "jquery_ajax", "headers": ["X-Custom"], "body_params": ["foo"]},
+        {"id": "J024", "module": "js", "method": "GET",    "path": "/api/j025/get", "request_type": "jquery_ajax", "query_params": ["id"]},
+        {"id": "J025", "module": "js", "method": "POST",   "path": "/api/j026/post", "request_type": "jquery_ajax", "body_params": ["name"]},
+        {"id": "J026", "module": "js", "method": "GET",    "path": "/api/j027/json", "request_type": "jquery_ajax"},
+        {"id": "J027", "module": "js", "method": "PATCH",  "path": "/api/j028/jq-host", "request_type": "jquery_ajax"},
+
+        {"id": "J029", "module": "js", "method": "GET",    "path": "/api/j029/ng-get", "request_type": "angular_http"},
+        {"id": "J030", "module": "js", "method": "POST",   "path": "/api/j030/ng-post", "request_type": "angular_http", "body_params": ["id", "name"]},
+        {"id": "J031", "module": "js", "method": "DELETE", "path": "/api/j031/ng-delete/77", "request_type": "angular_http"},
+
+        {"id": "J032", "module": "js", "method": "GET",    "path": "/api/j032/url-construct", "host": "urls.example.test", "request_type": "fetch"},
+        {"id": "J033", "module": "js", "method": "DELETE", "path": "/api/j033/request-object", "request_type": "fetch"},
+        {"id": "J034", "module": "js", "method": "GET",    "path": "/api/j034/users/42/details", "request_type": "fetch"},
+        {"id": "J035", "module": "js", "method": "GET",    "path": "/api/j035/search", "query_params": ["include", "active", "page"], "request_type": "fetch"},
+        {"id": "J036", "module": "js", "method": "GET",    "path": "/api/j036/items/99/info", "request_type": "fetch"},
+
+        {"id": "J037a","module": "js", "method": "GET",    "path": "/api/j037/prod-feed", "request_type": "fetch"},
+        {"id": "J037b","module": "js", "method": "GET",    "path": "/api/j037/staging-feed", "request_type": "fetch"},
+        {"id": "J038", "module": "js", "method": "GET",    "path": "/api/j038/fallback", "request_type": "fetch"},
+        {"id": "J039a","module": "js", "method": "GET",    "path": "/api/j039/branch-a", "request_type": "fetch"},
+        {"id": "J039b","module": "js", "method": "GET",    "path": "/api/j039/branch-b", "request_type": "fetch"},
+        {"id": "J040", "module": "js", "method": "GET",    "path": "/api/j040/feature-on", "request_type": "axios"},
+
+        {"id": "J041", "module": "js", "method": "GET",    "path": "/api/j041/inside-function", "request_type": "fetch"},
+        {"id": "J042", "module": "js", "method": "GET",    "path": "/api/j042/inside-arrow", "request_type": "fetch"},
+        {"id": "J043", "module": "js", "method": "GET",    "path": "/api/j043/nested", "request_type": "fetch"},
+        {"id": "J044", "module": "js", "method": "GET",    "path": "/api/j044/iife", "request_type": "fetch"},
+
+        {"id": "J045", "module": "js", "method": "GET",    "path": "/api/j045/user", "request_type": "fetch"},
+        {"id": "J046", "module": "js", "method": "GET",    "path": "/api/j045/admin/audit", "request_type": "fetch"},
+        {"id": "J047", "module": "js", "method": "GET",    "path": "/api/j045/orders", "request_type": "fetch"},
+        {"id": "J048", "module": "js", "method": "GET",    "path": "/api/j048/frozen/list", "request_type": "fetch"},
+        {"id": "J049", "module": "js", "method": "GET",    "path": "/api/j045/:id", "kind": "template", "request_type": "fetch", "note": "computed unknown key returns union of J045/J046/J047", "subsumed_by": ["J045", "J046", "J047"]},
+
+        {"id": "J050", "module": "js", "method": "GET",    "path": "/api/j050/items/list", "request_type": "fetch"},
+        {"id": "J051", "module": "js", "method": "GET",    "path": "/api/j051/users/u1/profile", "request_type": "fetch"},
+        {"id": "J052", "module": "js", "method": "GET",    "path": "/api/j052/segment/final", "request_type": "fetch"},
+        {"id": "J053", "module": "js", "method": "GET",    "path": "/api/j053/live/data", "request_type": "fetch"},
+
+        {"id": "J054", "module": "js", "method": "GET",    "path": "/realtime/socket", "host": "ws.example.test", "scheme": "wss", "request_type": "websocket"},
+        {"id": "J055", "module": "js", "method": "GET",    "path": "/api/j055/sse/events", "request_type": "eventsource"},
+        {"id": "J056", "module": "js", "method": "GET",    "path": "/feed", "host": "eu.example.test", "scheme": "wss", "request_type": "websocket"},
+
+        {"id": "D001", "module": "redirect", "method": "GET", "path": "/redirects/target-r1.html"},
+        {"id": "D002", "module": "redirect", "method": "GET", "path": "/redirects/target-r2.html"},
+        {"id": "D003", "module": "redirect", "method": "GET", "path": "/redirects/chain-final.html"},
+        {"id": "D004", "module": "redirect", "method": "GET", "path": "/redirects/rel-target/index.html"},
+        {"id": "D005", "module": "redirect", "method": "GET", "path": "/page-from-redirect", "host": "external.example.test"},
+
+        {"id": "F001", "module": "fuzzing", "method": "GET", "path": "/.env"},
+        {"id": "F002", "module": "fuzzing", "method": "GET", "path": "/backup.zip"},
+        {"id": "F003", "module": "fuzzing", "method": "GET", "path": "/admin/"},
+        {"id": "F004", "module": "fuzzing", "method": "GET", "path": "/swagger.json"},
+        {"id": "F005", "module": "fuzzing", "method": "GET", "path": "/.git/HEAD"},
+
+        {"id": "DYN001", "module": "dynamic", "method": "GET", "path": "/api/dyn001/fetch-after-load", "request_type": "fetch"},
+        {"id": "DYN002", "module": "dynamic", "method": "GET", "path": "/api/dyn002/timer-fetch", "request_type": "fetch"},
+        {"id": "DYN003", "module": "dynamic", "method": "GET", "path": "/api/dyn003/runtime-iframe-src", "kind": "iframe"}
+    ]
+}

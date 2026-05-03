@@ -1,0 +1,6 @@
+{
+    "version": 3,
+    "file": "main.js",
+    "sources": ["/static/source-map-test.js"],
+    "comment": "X008 source-map test"
+}

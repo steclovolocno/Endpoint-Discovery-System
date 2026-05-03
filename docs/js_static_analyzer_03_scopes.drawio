@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile compressed="false" host="app.diagrams.net" modified="2026-05-02T00:00:00.000Z" agent="diplom" version="24.0.0">
+  <diagram id="build-scopes" name="buildScopes">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="t0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontStyle=1" value="ast_utils.buildScopes — построение цепочек областей видимости" vertex="1">
+          <mxGeometry x="200" y="8" width="720" height="28" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=6;" value="Корневая область program&#xa;связана с корнем AST" vertex="1">
+          <mxGeometry x="80" y="56" width="200" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=6;" value="Обход AST (visit)&#xa;текущая scope передаётся вниз по дереву" vertex="1">
+          <mxGeometry x="360" y="48" width="240" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=6;" value="FunctionDeclaration /&#xa;FunctionExpression /&#xa;ArrowFunctionExpression →&#xa;новая scope kind=function&#xa;+ параметры как unknown" vertex="1">
+          <mxGeometry x="40" y="160" width="220" height="96" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=6;" value="BlockStatement, родитель&#xa;не функция →&#xa;scope kind=block&#xa;(if/for/try/простой блок)" vertex="1">
+          <mxGeometry x="290" y="160" width="240" height="88" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=6;" value="CatchClause → block-scope&#xa;+ параметр исключения" vertex="1">
+          <mxGeometry x="560" y="168" width="220" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=6;" value="ForStatement / ForOf / ForIn&#xa;→ block-scope для заголовка цикла" vertex="1">
+          <mxGeometry x="820" y="168" width="260" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;arcSize=6;" value="VariableDeclaration&#xa;var → nearestFunctionScope&#xa;let/const → текущая область" vertex="1">
+          <mxGeometry x="80" y="300" width="280" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=6;" value="AssignmentExpression «=»&#xa;если имя ещё не в таблице —&#xa;запись в nearestFunctionScope&#xa;(analyzeInitExpression справа)" vertex="1">
+          <mxGeometry x="400" y="292" width="300" height="88" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=6;" value="analyzeInitExpression&#xa;object / array / http_client&#xa;(axios.create, ky.create, got.extend)&#xa;/ string / string_set / urlsearchparams" vertex="1">
+          <mxGeometry x="740" y="284" width="320" height="96" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;arcSize=6;" value="scopeMap: узел AST → его scope&#xa;findScopeForAncestors при вызове экстрактора" vertex="1">
+          <mxGeometry x="320" y="440" width="360" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" edge="1" parent="1" source="a1" target="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2;endArrow=block;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="a2" target="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2;endArrow=block;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="120" />
+              <mxPoint x="150" y="120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="a2" target="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2;endArrow=block;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="a2" target="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2;endArrow=block;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="a2" target="a6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2;endArrow=block;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="120" />
+              <mxPoint x="950" y="120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5b" edge="1" parent="1" source="a5" target="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeWidth=1;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="280" />
+              <mxPoint x="290" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5c" edge="1" parent="1" source="a6" target="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeWidth=1;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="950" y="280" />
+              <mxPoint x="360" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="a3" target="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeWidth=1;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="280" />
+              <mxPoint x="150" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="a4" target="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeWidth=1;endArrow=block;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="280" />
+              <mxPoint x="220" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="a7" target="a9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2;endArrow=block;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="a8" target="a9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2;endArrow=block;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="a9" target="a10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="leg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#505050;strokeColor=#cccccc;" value="Тело функции не создаёт отдельный BlockStatement-scope в таблице — только function-scope; «блок внутри функции» получает собственную block-scope для let/const и shadowing." vertex="1">
+          <mxGeometry x="80" y="520" width="920" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

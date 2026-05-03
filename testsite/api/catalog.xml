@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+    <!-- X006 -->
+    <item>
+        <name>foo</name>
+        <endpoint>/api/xml-data</endpoint>
+    </item>
+    <item>
+        <name>bar</name>
+        <endpoint>https://api.example.test/v4/xml-extra</endpoint>
+    </item>
+</catalog>

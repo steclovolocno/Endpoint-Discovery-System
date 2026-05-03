@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /public/
+Allow: /api/v1/health
+Disallow: /admin/
+Disallow: /private/
+Disallow: /tmp/
+
+Sitemap: https://example.com/sitemap.xml
+Sitemap: https://example.com/sitemap-news.xml

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>DYN003 runtime iframe</title></head>
+<body>
+<h1>DYN003 — iframe inserted at runtime</h1>
+<script>
+    const f = document.createElement('iframe');
+    f.src = '/api/dyn003/runtime-iframe-src';
+    document.body.appendChild(f);
+</script>
+</body></html>

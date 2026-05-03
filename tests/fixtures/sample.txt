@@ -1,0 +1,5 @@
+Some text with relative paths
+/api/v1/health
+/admin/login
+/upload/file
+And absolute https://example.com/api/notes/list?id=1

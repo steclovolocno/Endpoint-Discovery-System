@@ -1,0 +1,15 @@
+services:
+  endpoint-collector:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: endpoint-collector:0.1
+    container_name: endpoint-collector
+    volumes:
+      - ../reports:/app/reports
+    command: >
+      scan
+      --url https://example.com
+      --max-depth 1
+      --max-urls 50
+      --output /app/reports/report.json

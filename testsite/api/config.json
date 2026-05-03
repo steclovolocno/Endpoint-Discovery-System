@@ -1,0 +1,11 @@
+{
+    "x_test_ids": ["X001", "X002", "X003"],
+    "links": [
+        "/api/orders",
+        "https://api.example.test/v1/data"
+    ],
+    "next": "/api/v2/next?page=2",
+    "auth": {
+        "endpoint": "/api/details/info"
+    }
+}

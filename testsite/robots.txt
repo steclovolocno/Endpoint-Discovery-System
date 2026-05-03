@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /api/v1/health
+Allow: /public/data?token=secret
+Disallow: /admin/
+Disallow: /tmp/
+
+Sitemap: http://127.0.0.1:8765/sitemap.xml
+Sitemap: http://127.0.0.1:8765/sitemap-old.xml

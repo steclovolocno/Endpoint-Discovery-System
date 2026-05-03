@@ -1,0 +1,2 @@
+X004 path: /api/health
+X007 absolute: https://api.example.test/v3/notes-list?id=1

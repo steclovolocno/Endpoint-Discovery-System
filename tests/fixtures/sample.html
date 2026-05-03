@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Пример</title>
+    <link rel="stylesheet" href="/static/main.css">
+    <script src="/static/main.js"></script>
+    <script>
+        fetch('/api/from-inline');
+    </script>
+</head>
+<body>
+    <a href="/about">О нас</a>
+    <a href="https://external.example.org/foo">Внешняя</a>
+    <a href="javascript:void(0)">JS</a>
+    <a href="mailto:a@b.com">Mail</a>
+    <iframe src="/embed/widget"></iframe>
+    <img src="/img/logo.png">
+
+    <form action="/api/login" method="POST" enctype="application/x-www-form-urlencoded">
+        <input type="text" name="username">
+        <input type="password" name="password">
+        <button type="submit">Войти</button>
+    </form>
+
+    <form action="/search" method="GET">
+        <input type="text" name="q">
+    </form>
+</body>
+</html>

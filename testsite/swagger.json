@@ -1,0 +1,8 @@
+{
+    "swagger": "2.0",
+    "info": { "title": "F004 hidden swagger at root", "version": "1.0" },
+    "paths": {
+        "/api/swagger-only-1": { "get": {} },
+        "/api/swagger-only-2": { "post": {} }
+    }
+}

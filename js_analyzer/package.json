@@ -1,0 +1,18 @@
+{
+  "name": "endpoint-collector-js-analyzer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static AST analyzer for JavaScript: extract fetch/XHR/axios/$.ajax/$http calls",
+  "main": "analyzer.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node analyzer.js < /dev/null"
+  },
+  "dependencies": {
+    "acorn": "^8.12.1",
+    "acorn-walk": "^8.3.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
